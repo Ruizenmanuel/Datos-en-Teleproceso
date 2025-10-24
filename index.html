@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe - Principios de la Transmisión de Datos en Teleproceso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .student-name, .student-id {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .subject-title {
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .subject-title h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .subject-title h2 {
+            font-size: 18px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        .toc {
+            flex: 0 0 250px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .toc h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a5298;
+            color: #2a5298;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .toc a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .toc a:hover {
+            background-color: #e9ecef;
+            color: #2a5298;
+            transform: translateX(5px);
+        }
+        
+        .content {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+        
+        .section h2 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #2a5298;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .conclusion {
+            background-color: #e8f4fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .conclusion h3 {
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .toc {
+                position: static;
+                max-height: none;
+            }
+            
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="student-info">
+            <div class="student-name">Nombre:Enmanuel Torres </div>
+            <div class="student-id">Cédula: 27.841.823</div>
+        </div>
+        <div class="subject-title">
+            <h1>Teleproceso</h1>
+            <h2>Principios de la Transmisión de Datos en Teleproceso</h2>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="toc">
+            <h3>Índice</h3>
+            <ul>
+                <li><a href="#introduccion">1. Introducción</a></li>
+                <li><a href="#definicion">2. Definición de Teleproceso</a></li>
+                <li><a href="#elementos">3. Elementos de un Sistema de Teleproceso</a></li>
+                <li><a href="#transmision">4. Principios de Transmisión de Datos</a></li>
+                <li><a href="#tipos">5. Tipos de Transmisión</a></li>
+                <li><a href="#modos">6. Modos de Transmisión</a></li>
+                <li><a href="#protocolos">7. Protocolos de Comunicación</a></li>
+                <li><a href="#aplicaciones">8. Aplicaciones del Teleproceso</a></li>
+                <li><a href="#conclusion">9. Conclusión</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="section" id="introduccion">
+                <h2>1. Introducción</h2>
+                <p>En la era digital actual, la transmisión de datos a distancia se ha convertido en un pilar fundamental para el funcionamiento de organizaciones y sistemas tecnológicos. El teleproceso representa la capacidad de procesar información de manera remota, permitiendo la interacción entre usuarios y sistemas sin importar la distancia física que los separa.</p>
+                <p>Este informe tiene como objetivo analizar los principios fundamentales que rigen la transmisión de datos en sistemas de teleproceso, explorando sus componentes, modos de operación y aplicaciones en el mundo contemporáneo.</p>
+            </div>
+            
+            <div class="section" id="definicion">
+                <h2>2. Definición de Teleproceso</h2>
+                <p>El teleproceso se define como el procesamiento de datos realizado a distancia, donde los dispositivos terminales se encuentran físicamente separados del sistema central de procesamiento. Esta separación puede ser de unos pocos metros hasta miles de kilómetros, conectados a través de diversos medios de transmisión.</p>
+                <p>El concepto surgió en la década de 1960 como una evolución de los sistemas de procesamiento por lotes, permitiendo a los usuarios interactuar directamente con los sistemas informáticos en tiempo real, sin necesidad de transportar físicamente los datos.</p>
+            </div>
+            
+            <div class="section" id="elementos">
+                <h2>3. Elementos de un Sistema de Teleproceso</h2>
+                <p>Un sistema de teleproceso está compuesto por varios elementos esenciales que trabajan en conjunto para permitir la transmisión y procesamiento remoto de datos:</p>
+                <ul>
+                    <li><strong>Terminales:</strong> Dispositivos que permiten a los usuarios introducir y recibir datos.</li>
+                    <li><strong>Unidad de procesamiento central (CPU):</strong> Donde se ejecutan los programas y se procesan los datos.</li>
+                    <li><strong>Líneas de comunicación:</strong> Medios físicos o inalámbricos que transportan los datos.</li>
+                    <li><strong>Módems:</strong> Dispositivos que convierten las señales digitales en analógicas y viceversa.</li>
+                    <li><strong>Software de comunicaciones:</strong> Programas que gestionan el flujo de datos y controlan las comunicaciones.</li>
+                </ul>
+            </div>
+            
+            <div class="section" id="transmision">
+                <h2>4. Principios de Transmisión de Datos</h2>
+                <p>La transmisión de datos en sistemas de teleproceso se basa en varios principios fundamentales:</p>
+                <div class="highlight">
+                    <p><strong>Codificación:</strong> Los datos deben ser convertidos a un formato adecuado para la transmisión, utilizando códigos como ASCII, EBCDIC o Unicode.</p>
+                </div>
+                <div class="highlight">
+                    <p><strong>Modulación:</strong> Para transmitir datos a través de medios analógicos, es necesario modular una señal portadora con la información digital.</p>
+                </div>
+                <div class="highlight">
+                    <p><strong>Sincronización:</strong> Es crucial que el emisor y receptor estén sincronizados para interpretar correctamente los datos transmitidos.</p>
+                </div>
+                <div class="highlight">
+                    <p><strong>Control de errores:</strong> Mecanismos para detectar y corregir errores que puedan producirse durante la transmisión.</p>
+                </div>
+            </div>
+            
+            <div class="section" id="tipos">
+                <h2>5. Tipos de Transmisión</h2>
+                <p>Existen diferentes clasificaciones para los tipos de transmisión de datos en teleproceso:</p>
+                <ul>
+                    <li><strong>Transmisión simplex:</strong> La comunicación ocurre en un solo sentido, como en sistemas de radiodifusión.</li>
+                    <li><strong>Transmisión half-duplex:</strong> La comunicación es bidireccional, pero no simultánea, como en walkie-talkies.</li>
+                    <li><strong>Transmisión full-duplex:</strong> La comunicación es bidireccional y simultánea, como en conversaciones telefónicas.</li>
+                </ul>
+            </div>
+            
+            <div class="section" id="modos">
+                <h2>6. Modos de Transmisión</h2>
+                <p>Los datos pueden transmitirse de diferentes maneras según la organización de los bits:</p>
+                <ul>
+                    <li><strong>Transmisión en serie:</strong> Los bits se envían uno tras otro por un único canal. Es más lenta pero requiere menos líneas de comunicación.</li>
+                    <li><strong>Transmisión en paralelo:</strong> Los bits se envían simultáneamente por múltiples canales. Es más rápida pero requiere más líneas.</li>
+                    <li><strong>Transmisión asíncrona:</strong> Cada carácter se transmite de forma independiente, con bits de inicio y parada.</li>
+                    <li><strong>Transmisión síncrona:</strong> Los datos se transmiten en bloques continuos, con mecanismos de sincronización más complejos.</li>
+                </ul>
+            </div>
+            
+            <div class="section" id="protocolos">
+                <h2>7. Protocolos de Comunicación</h2>
+                <p>Los protocolos de comunicación son conjuntos de reglas que gobiernan el intercambio de datos entre dispositivos. Algunos protocolos importantes en teleproceso incluyen:</p>
+                <ul>
+                    <li><strong>HDLC (High-Level Data Link Control):</strong> Protocolo orientado a bits para transmisión síncrona.</li>
+                    <li><strong>TCP/IP (Transmission Control Protocol/Internet Protocol):</strong> Conjunto de protocolos que forman la base de Internet.</li>
+                    <li><strong>X.25:</strong> Protocolo estándar para redes de conmutación de paquetes.</li>
+                    <li><strong>Frame Relay:</strong> Protocolo más eficiente que X.25 para redes de alta velocidad.</li>
+                </ul>
+            </div>
+            
+            <div class="section" id="aplicaciones">
+                <h2>8. Aplicaciones del Teleproceso</h2>
+                <p>Los sistemas de teleproceso tienen numerosas aplicaciones en diversos campos:</p>
+                <ul>
+                    <li><strong>Sistemas bancarios:</strong> Cajeros automáticos, transferencias electrónicas y banca en línea.</li>
+                    <li><strong>Reservaciones:</strong> Sistemas de reserva de aerolíneas, hoteles y alquiler de vehículos.</li>
+                    <li><strong>Control industrial:</strong> Supervisión y control remoto de procesos industriales.</li>
+                    <li><strong>Telemedicina:</strong> Diagnóstico y consulta médica a distancia.</li>
+                    <li><strong>Educación a distancia:</strong> Plataformas de aprendizaje en línea y videoconferencias educativas.</li>
+                </ul>
+            </div>
+            
+            <div class="conclusion" id="conclusion">
+                <h3>Conclusión</h3>
+                <p>Los principios de la transmisión de datos en teleproceso constituyen la base tecnológica que permite la interconexión global que caracteriza nuestra era. Desde sus inicios en la década de 1960 hasta la actualidad, estos sistemas han evolucionado significativamente, permitiendo aplicaciones cada vez más sofisticadas y ubicuas.</p>
+                <p>La comprensión de estos principios es esencial para cualquier profesional del área de tecnologías de la información, ya que proporciona los fundamentos necesarios para diseñar, implementar y mantener sistemas de comunicación eficientes y confiables. A medida que avanzamos hacia un mundo cada vez más interconectado, el dominio de estos conceptos se vuelve aún más crucial para el desarrollo tecnológico futuro.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling para los enlaces del índice
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Resaltar la sección actual en el índice
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const tocLinks = document.querySelectorAll('.toc a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 100)) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentSection) {
+                    link.classList.add('active');
+                    link.style.backgroundColor = '#2a5298';
+                    link.style.color = 'white';
+                } else {
+                    link.style.backgroundColor = '';
+                    link.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
